@@ -8,12 +8,14 @@ window.CAU_HINH_FIREBASE = {
   appId: '1:769140289421:web:c7b457f464ea487b1717c4'
 };
 
-/* Danh sách game trên menu, mỗi game một hòn đảo. Thêm game mới:
+/* Danh sách game trên menu, mỗi game một hòn đảo. Thêm game mới KHÔNG phải sửa trang đăng nhập (đọc HUONG-DAN.md):
    1. Bỏ game vào một thư mục riêng, ví dụ co-ca-ngua/index.html
-   2. Chép một dòng bên dưới, sửa tên, lời giới thiệu ngắn, đường dẫn. Bỏ trống ô dao thì hiện đảo cắm cờ, muốn đảo riêng thì vẽ thêm trong index.html
+   2. Thêm một dòng bên dưới: ten, loi (giới thiệu ngắn), url, hinh (tranh trên đảo, bỏ trống thì đảo cắm cờ). Ví dụ:
+      { ten: 'Cờ Cá Ngựa', loi: 'Đổ xí ngầu về chuồng', url: 'co-ca-ngua/index.html', hinh: ['..nn..', '.nnnn.', 'nnknn.', '..nnn.', '.nnnnn'] }
+      Mỗi chữ là một ô màu: t trắng, k đen, g xám, d đỏ, c cam, v vàng, x xanh lá, b xanh biển, m tím, h hồng, n nâu, a màu da. Dấu chấm là trống
    3. Trong game mới, ngay sau thẻ <body>, dán đoạn này để có tài khoản, nút thoát và khóa vuốt:
       <script src="../chung.js"></script><script>TK.canVao(); KHOA.dat({ nut: true });</script>
-   Quá 3 game thì menu tự chia trang. Muốn game mới lưu tiến trình lên Google thì còn phải nối phần lưu của riêng game đó. */
+   Quá 3 game thì menu tự chia trang. */
 window.DANH_SACH_GAME = [
   { ten: 'Tiệm Ăn Nhà Bắp', loi: 'Từ quán cóc lên nhà lầu', url: 'quan-an/index.html', dao: 'quan' },
   { ten: 'Ma Làng Phá Vườn', loi: 'Trồng cây chặn ma làng', url: 'giu-vuon/index.html', dao: 'vuon' },
