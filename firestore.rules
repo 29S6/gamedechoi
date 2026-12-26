@@ -1,0 +1,12 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // mỗi người chỉ đọc và ghi được tiến trình của chính mình, chỗ khác khóa hết
+    match /quan/{uid} {
+      allow read, delete: if request.auth != null && request.auth.uid == uid;
+      allow create, update: if request.auth != null && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['data', 'updated', 'v'])
+        && request.resource.data.data is map;
+    }
+  }
+}
