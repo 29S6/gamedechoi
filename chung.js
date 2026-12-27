@@ -28,6 +28,8 @@ window.DANH_SACH_GAME = [
 (function () {
   var CFG = window.CAU_HINH_FIREBASE || {}, SDK = 'https://www.gstatic.com/firebasejs/10.14.1/', O = 'nhabap:tk';
   var goc = new URL('./', document.currentScript.src).href, may = null, ref = null;
+  /* cất game vào máy để mất mạng vẫn mở được, xem sw.js */
+  if ('serviceWorker' in navigator) navigator.serviceWorker.register(goc + 'sw.js').catch(function () {});
   function doc(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
   function viet(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
 
